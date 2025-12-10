@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="he" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<title>משימות — תצוגה מרוכזת</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+:root { --w-when: 17ch; --w-cat: 22ch; }
+body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 24px; line-height: 1.45; direction: ltr; text-align: left; }
+h2 { margin: 28px 0 8px; text-align: center; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+th, td { border: 1px solid #ddd; padding: 8px 10px; vertical-align: top; }
+th { text-align: left; background: #f6f6f6; }
+tr:nth-child(even) td { background: #fafafa; }
+.muted { color: #666; font-size: 12px; margin-bottom: 16px; }
+.toc { margin-bottom: 16px; } .toc-title { font-weight: 600; margin: 0 0 6px; }
+.toc-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.toc-list a { text-decoration: none; border: 1px solid #ddd; padding: 4px 8px; border-radius: 6px; }
+.toc-list a:hover { background: #f6f6f6; }
+col.c-when { width: var(--w-when); } col.c-cat { width: var(--w-cat); } col.c-content { width: auto; }
+td.when, th.when, td.cat, th.cat { white-space: nowrap; } td.content, th.content { white-space: normal; }
+</style>
+</head>
+<body>
+<div class="muted">מופק באזור זמן Asia/Jerusalem</div>
+<nav class="toc"><div class="toc-title">Dates</div><ul class="toc-list">
+  <li><a href="#d-2030-02-20">2030-02-20</a></li>
+  <li><a href="#d-2030-04-21">2030-04-21</a></li>
+  <li><a href="#d-2030-07-02">2030-07-02</a></li>
+  <li><a href="#d-2030-08-24">2030-08-24</a></li>
+  <li><a href="#d-2030-08-31">2030-08-31</a></li>
+  <li><a href="#d-2030-10-01">2030-10-01</a></li>
+  <li><a href="#d-2030-10-03">2030-10-03</a></li>
+  <li><a href="#d-2030-10-05">2030-10-05</a></li>
+  <li><a href="#d-2030-10-07">2030-10-07</a></li>
+  <li><a href="#d-2030-10-14">2030-10-14</a></li>
+  <li><a href="#d-2030-10-15">2030-10-15</a></li>
+  <li><a href="#d-2030-10-20">2030-10-20</a></li>
+  <li><a href="#d-2030-10-23">2030-10-23</a></li>
+  <li><a href="#d-2030-10-29">2030-10-29</a></li>
+  <li><a href="#d-2030-10-31">2030-10-31</a></li>
+  <li><a href="#d-2030-11-01">2030-11-01</a></li>
+  <li><a href="#d-2030-11-02">2030-11-02</a></li>
+  <li><a href="#d-2030-11-03">2030-11-03</a></li>
+  <li><a href="#d-2030-11-10">2030-11-10</a></li>
+  <li><a href="#d-2030-11-25">2030-11-25</a></li>
+  <li><a href="#d-2030-12-04">2030-12-04</a></li>
+  <li><a href="#d-2030-12-09">2030-12-09</a></li>
+  <li><a href="#d-2030-12-28">2030-12-28</a></li>
+  <li><a href="#d-2031-01-15">2031-01-15</a></li>
+  <li><a href="#d-2031-02-15">2031-02-15</a></li>
+  <li><a href="#d-2031-03-18">2031-03-18</a></li>
+  <li><a href="#d-2031-04-06">2031-04-06</a></li>
+  <li><a href="#d-2031-05-01">2031-05-01</a></li>
+  <li><a href="#d-2031-05-08">2031-05-08</a></li>
+  <li><a href="#d-2031-06-14">2031-06-14</a></li>
+  <li><a href="#d-2031-06-15">2031-06-15</a></li>
+  <li><a href="#d-2031-08-27">2031-08-27</a></li>
+  <li><a href="#d-2031-09-29">2031-09-29</a></li>
+  <li><a href="#d-2032-01-16">2032-01-16</a></li>
+  <li><a href="#d-2032-01-28">2032-01-28</a></li>
+  <li><a href="#d-2032-02-17">2032-02-17</a></li>
+  <li><a href="#d-2032-03-13">2032-03-13</a></li>
+  <li><a href="#d-2032-05-25">2032-05-25</a></li>
+  <li><a href="#d-2032-08-11">2032-08-11</a></li>
+  <li><a href="#d-2032-09-05">2032-09-05</a></li>
+  <li><a href="#d-2032-09-24">2032-09-24</a></li>
+  <li><a href="#d-2032-09-26">2032-09-26</a></li>
+  <li><a href="#d-2032-12-13">2032-12-13</a></li>
+  <li><a href="#d-2033-01-07">2033-01-07</a></li>
+  <li><a href="#d-2033-02-03">2033-02-03</a></li>
+  <li><a href="#d-2033-03-19">2033-03-19</a></li>
+  <li><a href="#d-2033-04-10">2033-04-10</a></li>
+  <li><a href="#d-2033-07-12">2033-07-12</a></li>
+  <li><a href="#d-2033-11-06">2033-11-06</a></li>
+</ul></nav>
+<h2 id="d-2030-02-20">Wednesday, 2030-02-20</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">20-02-2030 08:00</td><td class="cat">WORK</td><td class="content">Complete the final draft of the client report and submit it for immediate approval.</td></tr>
+</tbody></table>
+<h2 id="d-2030-04-21">Sunday, 2030-04-21</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">21-04-2030 14:00</td><td class="cat">TURN OFF THE GAS</td><td class="content">Ensure the main gas valve is closed for safety while on the two-week trip.</td></tr>
+</tbody></table>
+<h2 id="d-2030-07-02">Tuesday, 2030-07-02</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">02-07-2030 10:00</td><td class="cat">BIRTHDAY</td><td class="content">Send a quick text message to Grandpa to wish him a very happy birthday.</td></tr>
+</tbody></table>
+<h2 id="d-2030-08-24">Saturday, 2030-08-24</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">24-08-2030 15:00</td><td class="cat">REST</td><td class="content">Lie down and close your eyes for a twenty-minute power nap to recharge energy.</td></tr>
+</tbody></table>
+<h2 id="d-2030-08-31">Saturday, 2030-08-31</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">31-08-2030 16:18</td><td class="cat">PRAYER</td><td class="content">Switching to winter time on the night between Saturday and Sunday, October 31, 2030</td></tr>
+</tbody></table>
+<h2 id="d-2030-10-01">Tuesday, 2030-10-01</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">01-10-2030 15:31</td><td class="cat">GENERAL</td><td class="content">Keren Shikum</td></tr>
+</tbody></table>
+<h2 id="d-2030-10-03">Thursday, 2030-10-03</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">03-10-2030 10:52</td><td class="cat">ОБЕД</td><td class="content">Prayers who return the wind, the wording &quot;return the wind and bring down the rain&quot; begin to say from the Musaf prayer of Shemini Atzeret November 31, 2030</td></tr>
+</tbody></table>
+<h2 id="d-2030-10-05">Saturday, 2030-10-05</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">05-10-2030 09:05</td><td class="cat">GENERAL</td><td class="content">Bless us in the prayer in the Land of Israel is the evening of the seventh day of Hashvan</td></tr>
+</tbody></table>
+<h2 id="d-2030-10-07">Monday, 2030-10-07</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">07-10-2030 11:00</td><td class="cat">GENERAL</td><td class="content">Write a thank you note to the neighbors for watching the house while on vacation.</td></tr>
+</tbody></table>
+<h2 id="d-2030-10-14">Monday, 2030-10-14</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">14-10-2030 06:30</td><td class="cat">PRAYER</td><td class="content">Dora</td></tr>
+</tbody></table>
+<h2 id="d-2030-10-15">Tuesday, 2030-10-15</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">15-10-2030 19:40</td><td class="cat">HEALTH</td><td class="content">Lea</td></tr>
+</tbody></table>
+<h2 id="d-2030-10-20">Sunday, 2030-10-20</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">20-10-2030 16:15</td><td class="cat">REHABILITATION BASKET</td><td class="content">Doctor 16/10/30 09:40</td></tr>
+</tbody></table>
+<h2 id="d-2030-10-23">Wednesday, 2030-10-23</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">23-10-2030 22:00</td><td class="cat">SHOWER</td><td class="content">Take a long, hot shower to relax and wash away the stress of the intense day.</td></tr>
+</tbody></table>
+<h2 id="d-2030-10-29">Tuesday, 2030-10-29</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">29-10-2030 15:22</td><td class="cat">PRAYER</td><td class="content">Miri</td></tr>
+</tbody></table>
+<h2 id="d-2030-10-31">Thursday, 2030-10-31</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">31-10-2030 17:15</td><td class="cat">HEALTH</td><td class="content">Visit without a ticket!!! 11/02/30 at 09:00</td></tr>
+<tr><td class="when">31-10-2030 17:15</td><td class="cat">HEALTH</td><td class="content">Visit without a ticket!!!  11/02/30 at 09:00</td></tr>
+</tbody></table>
+<h2 id="d-2030-11-01">Friday, 2030-11-01</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">01-11-2030 08:35</td><td class="cat">HEALTH</td><td class="content">Check your tefillin</td></tr>
+<tr><td class="when">01-11-2030 10:22</td><td class="cat">GENERAL</td><td class="content">Make an appointment with a urologistRemove meat from freezer</td></tr>
+<tr><td class="when">01-11-2030 14:00</td><td class="cat">FINANCES</td><td class="content">Transfer the required monthly savings amount into the long-term investment account.</td></tr>
+</tbody></table>
+<h2 id="d-2030-11-02">Saturday, 2030-11-02</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">02-11-2030 08:45</td><td class="cat">HEALTH</td><td class="content">clean your comb</td></tr>
+</tbody></table>
+<h2 id="d-2030-11-03">Sunday, 2030-11-03</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">03-11-2030 18:00</td><td class="cat">PRAYER</td><td class="content">Find a quiet moment to perform the sunset prayer before the sun completely disappears.</td></tr>
+</tbody></table>
+<h2 id="d-2030-11-10">Sunday, 2030-11-10</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">10-11-2030 20:34</td><td class="cat">HEALTH</td><td class="content">Rendzu</td></tr>
+</tbody></table>
+<h2 id="d-2030-11-25">Monday, 2030-11-25</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">25-11-2030 17:00</td><td class="cat">HOLIDAY</td><td class="content">Send out a reminder email to all family members about the upcoming Thanksgiving gathering.</td></tr>
+</tbody></table>
+<h2 id="d-2030-12-04">Wednesday, 2030-12-04</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">04-12-2030 09:55</td><td class="cat">GLUCOMETER</td><td class="content">Check the blood sugar level exactly one hour after finishing this morning&#39;s breakfast.</td></tr>
+</tbody></table>
+<h2 id="d-2030-12-09">Monday, 2030-12-09</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">09-12-2030 21:00</td><td class="cat">HEALTH</td><td class="content">Remember to take the prescribed medication exactly two hours after dinner tonight.</td></tr>
+</tbody></table>
+<h2 id="d-2030-12-28">Saturday, 2030-12-28</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">28-12-2030 10:40</td><td class="cat">HOLIDAY</td><td class="content">Book flights and hotel accommodation for the upcoming summer vacation to the beach resort.</td></tr>
+</tbody></table>
+<h2 id="d-2031-01-15">Wednesday, 2031-01-15</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">15-01-2031 09:30</td><td class="cat">HEALTH</td><td class="content">Schedule annual physical examination with the family doctor to review blood results.</td></tr>
+</tbody></table>
+<h2 id="d-2031-02-15">Saturday, 2031-02-15</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">15-02-2031 18:08</td><td class="cat">HEALTH</td><td class="content">to order new dishes and check mezuzahs</td></tr>
+</tbody></table>
+<h2 id="d-2031-03-18">Tuesday, 2031-03-18</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">18-03-2031 11:45</td><td class="cat">GENERAL</td><td class="content">Pay the outstanding electricity bill before the disconnection notice takes effect tomorrow morning.</td></tr>
+</tbody></table>
+<h2 id="d-2031-04-06">Sunday, 2031-04-06</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">06-04-2031 18:27</td><td class="cat">GENERAL</td><td class="content">11-11 10:45 Wallenberg Raoul 111</td></tr>
+<tr><td class="when">06-04-2031 18:27</td><td class="cat">GENERAL</td><td class="content"> 11-11 10:45 Wallenberg Raoul 111</td></tr>
+</tbody></table>
+<h2 id="d-2031-05-01">Thursday, 2031-05-01</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">01-05-2031 19:00</td><td class="cat">REST</td><td class="content">Allocate the entire evening for quiet activities like reading a book or listening to music.</td></tr>
+</tbody></table>
+<h2 id="d-2031-05-08">Thursday, 2031-05-08</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">08-05-2031 07:10</td><td class="cat">PRAYER</td><td class="content">Read the daily devotional passage and reflect on its guidance for the coming day.</td></tr>
+</tbody></table>
+<h2 id="d-2031-06-14">Saturday, 2031-06-14</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">14-06-2031 15:50</td><td class="cat">HOLIDAY</td><td class="content">Research popular activities and restaurants to visit during the three-day trip.</td></tr>
+</tbody></table>
+<h2 id="d-2031-06-15">Sunday, 2031-06-15</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">15-06-2031 09:00</td><td class="cat">FINANCES</td><td class="content">Call the credit card company to inquire about the mysterious foreign transaction fee.</td></tr>
+</tbody></table>
+<h2 id="d-2031-08-27">Wednesday, 2031-08-27</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">27-08-2031 18:08</td><td class="cat">HEALTH</td><td class="content">soak oatmeal</td></tr>
+</tbody></table>
+<h2 id="d-2031-09-29">Monday, 2031-09-29</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">29-09-2031 08:15</td><td class="cat">TURN OFF THE GAS</td><td class="content">Double-check that all stove burners are completely turned off before leaving the house.</td></tr>
+</tbody></table>
+<h2 id="d-2032-01-16">Friday, 2032-01-16</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">16-01-2032 17:25</td><td class="cat">GLUCOMETER</td><td class="content">Calibrate the device and change the lancet before the next scheduled test time.</td></tr>
+</tbody></table>
+<h2 id="d-2032-01-28">Wednesday, 2032-01-28</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">28-01-2032 16:00</td><td class="cat">HEALTH</td><td class="content">Refill the prescription for the eye drops at the pharmacy on the way home.</td></tr>
+</tbody></table>
+<h2 id="d-2032-02-17">Tuesday, 2032-02-17</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">17-02-2032 10:30</td><td class="cat">AI</td><td class="content">Research the latest large language model developments for potential use in the project.</td></tr>
+</tbody></table>
+<h2 id="d-2032-03-13">Saturday, 2032-03-13</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">13-03-2032 10:10</td><td class="cat">LAUNDRY</td><td class="content">Start the washing machine and separate the white clothes from the darker garments.</td></tr>
+</tbody></table>
+<h2 id="d-2032-05-25">Tuesday, 2032-05-25</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">25-05-2032 14:15</td><td class="cat">BIRTHDAY</td><td class="content">Purchase a beautiful gift and card for Sarah&#39;s 40th birthday celebration next week.</td></tr>
+</tbody></table>
+<h2 id="d-2032-08-11">Wednesday, 2032-08-11</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">11-08-2032 10:05</td><td class="cat">TIMER</td><td class="content">Start the countdown for the presentation practice to ensure it fits within the time limit.</td></tr>
+</tbody></table>
+<h2 id="d-2032-09-05">Sunday, 2032-09-05</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">05-09-2032 12:00</td><td class="cat">GENERAL</td><td class="content">Arrange for the plumber to fix the persistent leak under the kitchen sink.</td></tr>
+</tbody></table>
+<h2 id="d-2032-09-24">Friday, 2032-09-24</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">24-09-2032 16:47</td><td class="cat">PRAYER</td><td class="content">Diabetologist Hila Ben Sira 10/27/30 at 09:00</td></tr>
+</tbody></table>
+<h2 id="d-2032-09-26">Sunday, 2032-09-26</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">26-09-2032 12:45</td><td class="cat">LUNCH</td><td class="content">Go out to the nearby Italian restaurant with colleagues for a quick and satisfying lunch.</td></tr>
+</tbody></table>
+<h2 id="d-2032-12-13">Monday, 2032-12-13</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">13-12-2032 16:29</td><td class="cat">REHABILITATION BASKET</td><td class="content">Amir Shani in the community</td></tr>
+</tbody></table>
+<h2 id="d-2033-01-07">Friday, 2033-01-07</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">07-01-2033 13:00</td><td class="cat">WORK</td><td class="content">Schedule a meeting with the team lead to discuss the new project&#39;s scope and deadlines.</td></tr>
+</tbody></table>
+<h2 id="d-2033-02-03">Thursday, 2033-02-03</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">03-02-2033 14:30</td><td class="cat">WORK</td><td class="content">Prepare a detailed presentation on the quarterly sales figures for the board meeting.</td></tr>
+</tbody></table>
+<h2 id="d-2033-03-19">Saturday, 2033-03-19</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">19-03-2033 11:15</td><td class="cat">LUNCH</td><td class="content">Prepare a healthy chicken salad and a side of fresh fruit for today&#39;s midday meal.</td></tr>
+</tbody></table>
+<h2 id="d-2033-04-10">Sunday, 2033-04-10</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">10-04-2033 16:30</td><td class="cat">FINANCES</td><td class="content">Review the quarterly budget and categorize all expenses from the past three months.</td></tr>
+</tbody></table>
+<h2 id="d-2033-07-12">Tuesday, 2033-07-12</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">12-07-2033 06:45</td><td class="cat">SHOWER</td><td class="content">Remember to scrub the tiles and clean the drain after finishing your routine.</td></tr>
+</tbody></table>
+<h2 id="d-2033-11-06">Sunday, 2033-11-06</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">06-11-2033 15:45</td><td class="cat">AI</td><td class="content">Finish the online course module explaining the principles of deep learning neural networks.</td></tr>
+</tbody></table>
+</body></html>

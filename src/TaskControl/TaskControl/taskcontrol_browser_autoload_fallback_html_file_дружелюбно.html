@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="he" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TaskControl — Structured View (auto-load + file:// fallback)</title>
+  <style>
+    :root { --w-when: 14ch; --w-cat: 24ch; }
+    body { margin:24px; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; line-height:1.45; color:#111; background:#fff; direction:ltr; text-align:left; }
+    h2 { margin:28px 0 8px; text-align:center; }
+    .muted { color:#666; font-size:12px; margin-bottom:12px; }
+    table { border-collapse:collapse; width:100%; table-layout:fixed; }
+    th, td { border:1px solid #ddd; padding:8px 10px; vertical-align:top; }
+    th { text-align:left; background:#f6f6f6; }
+    tr:nth-child(even) td { background:#fafafa; }
+    .toc { margin:0 0 16px 0; }
+    .toc-title { font-weight:600; margin:0 0 6px; }
+    .toc-list { list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:8px; }
+    .toc-list a { text-decoration:none; border:1px solid #ddd; padding:4px 8px; border-radius:6px; }
+    .toc-list a:hover { background:#f6f6f6; }
+    col.c-when { width: var(--w-when); }
+    col.c-cat  { width: var(--w-cat); }
+    col.c-content { width:auto; }
+    td.when, th.when, td.cat, th.cat { white-space:nowrap; }
+    td.content, th.content { white-space:normal; }
+
+    /* Фоллбэк-оверлей для file:// — без кнопок, клик по экрану */
+    #fallbackOverlay { display:none; position:fixed; inset:0; background: rgba(250,250,250,0.98); color:#111; z-index:9999; }
+    #fallbackInner { max-width:720px; margin:10vh auto; padding:24px; border:1px solid #ddd; border-radius:12px; background:#fff; }
+    #fallbackInner h1 { margin:0 0 8px; font-size:20px; }
+    #fallbackInner p { margin:8px 0; }
+    #fallbackInner code { background:#f6f6f6; padding:2px 6px; border-radius:6px; }
+    #clickHint { margin-top:10px; font-weight:600; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/luxon@3/build/global/luxon.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sql.js@1.10.2/dist/sql-wasm.js"></script>
+</head>
+<body>
+  <div class="muted">Зона времени: Asia/Jerusalem. Попытка автозагрузки <code>TaskControl.db</code> из той же папки. При <code>file://</code> действуют ограничения — предусмотрен бескнопочный фоллбэк.</div>
+  <div id="out"></div>
+
+  <!-- скрытый input для фоллбэка (вызовем по клику где угодно) -->
+  <input type="file" id="fileDb" accept=".db,.sqlite,.sqlite3" hidden />
+
+  <div id="fallbackOverlay">
+    <div id="fallbackInner">
+      <h1>Нужно один раз указать файл базы</h1>
+      <p>Браузер запрещает автозагрузку соседних файлов при открытии страницы через <code>file://</code>. Ничего страшного: просто кликните в любом месте экрана — и выберите <code>TaskControl.db</code> из этой же папки.</p>
+      <p>Альтернативы для полной автозагрузки без кликов:
+        <br>• открыть папку через локальный сервер: <code>python -m http.server</code> и перейти на <code>http://localhost:8000/...</code>
+        <br>• или запустить Chrome с ключом <code>--allow-file-access-from-files</code>.</p>
+      <p id="clickHint">Кликните/нажмите любую клавишу, чтобы выбрать <code>TaskControl.db</code>.</p>
+    </div>
+  </div>
+
+<script>
+(function(){
+  const { DateTime } = luxon;
+  const IL_ZONE = 'Asia/Jerusalem';
+
+  const TITLE_CANDIDATES = ["title","name","task","summary","subject","caption","header","text","todo","item"];
+  const CONTENT_CANDIDATES = ["content","details","description","note","notes","body","message","subject","text"];
+  const DATE_COL_PATTERNS = /(date|due|start|end|when|time|deadline|schedule|scheduled|reminder|at|on|created|updated|timestamp|dt)/i;
+
+  const HEBREW_WEEKDAYS = { 1:"יום שני", 2:"יום שלישי", 3:"יום רביעי", 4:"יום חמישי", 5:"יום שישי", 6:"שבת", 7:"יום ראשון" };
+
+  function esc(s){ return s==null ? '' : String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[m])); }
+  function makeId(h){ return 'd-' + h.replace(/[^A-Za-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
+  function displayDate(header){ const m = header.match(/(\d{4}-\d{2}-\d{2})/); return m ? m[1] : header; }
+
+  function parseTasksTimeStrict(value){
+    if (value == null) return null;
+    const s = String(value).trim();
+    if (!s) return null;
+    const dt = DateTime.fromFormat(s,'dd-MM-yyyy HH:mm',{ zone: IL_ZONE, setZone:true, locale:'ru' });
+    return dt.isValid ? dt : null;
+  }
+
+  function parseGenericDt(value){
+    if (value == null) return null;
+    if (typeof value === 'number'){
+      try{
+        if (Math.abs(value) > 1e12){ const dt = DateTime.fromMillis(value,{zone:'utc'}).setZone(IL_ZONE); if (dt.isValid) return dt; }
+        else if (Math.abs(value) > 1e5){ const dt = DateTime.fromSeconds(value,{zone:'utc'}).setZone(IL_ZONE); if (dt.isValid) return dt; }
+      }catch(e){}
+    }
+    const raw = String(value).trim(); if (!raw) return null;
+    const isoTry = DateTime.fromISO(raw,{ zone: IL_ZONE, setZone:true }); if (isoTry.isValid) return isoTry;
+    const s = raw.replace('T',' ').replace(/\//g,'-');
+    for (const f of ['yyyy-MM-dd HH:mm','dd-MM-yyyy HH:mm','yyyy-MM-dd','dd-MM-yyyy','dd.MM.yyyy','yyyy.MM.dd']){
+      const dt = DateTime.fromFormat(s, f, { zone: IL_ZONE, setZone:true, locale:'ru' });
+      if (dt.isValid) return dt;
+    }
+    return null;
+  }
+
+  function formatDDMMYYYY_HHMM(dt){ return dt.setZone(IL_ZONE).toFormat('dd-MM-yyyy HH:mm'); }
+
+  function computeColWidths(allRows){
+    let maxWhen = 10, maxCat = 8;
+    for (const r of allRows){
+      maxWhen = Math.max(maxWhen, (r.when_str||'').length + 1);
+      maxCat  = Math.max(maxCat,  ((r.category||'')+'').length + 10);
+    }
+    document.documentElement.style.setProperty('--w-when', maxWhen+'ch');
+    document.documentElement.style.setProperty('--w-cat',  maxCat +'ch');
+  }
+
+  function findColCI(cols, name){
+    const n = name.toLowerCase();
+    for (const c of cols){ if ((c||'').toLowerCase() === n) return c; }
+    return null;
+  }
+  function findAnyCI(cols, names){
+    for (const n of names){ const c = findColCI(cols, n); if (c) return c; }
+    return null;
+  }
+
+  function buildRecords(db){
+    const records = [];
+    const tablesRes = db.exec("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name;");
+    const tables = (tablesRes.length ? tablesRes[0].values.map(v => String(v[0])) : []);
+
+    for (const t of tables){
+      let res; try { res = db.exec(`SELECT * FROM '${t}'`); } catch(e){ continue; }
+      if (!res.length) continue;
+      const cols = res[0].columns || [];
+      const rows = res[0].values || [];
+      if (!rows.length) continue;
+
+      const candidateCols = cols.filter(c => DATE_COL_PATTERNS.test(c||''));
+      if (findColCI(cols,'Time') && !candidateCols.includes(findColCI(cols,'Time'))) candidateCols.push(findColCI(cols,'Time'));
+
+      const title_col = findAnyCI(cols, ['label', ...TITLE_CANDIDATES]); // category: сначала Label, потом кандидаты
+      const isTasksTbl = (t === 'TasksTbl');
+
+      for (const rowVals of rows){
+        const row = Object.fromEntries(cols.map((c,i) => [c, rowVals[i]]));
+
+        let chosen_dt = null; let display_when = null;
+        const timeCol = findColCI(cols,'Time');
+        if (isTasksTbl && timeCol){
+          const dt = parseTasksTimeStrict(row[timeCol]);
+          if (dt){ chosen_dt = dt; const s = row[timeCol]; display_when = (typeof s==='string' && s.trim()) ? s.trim() : formatDDMMYYYY_HHMM(dt); }
+        }
+        if (!chosen_dt){
+          for (const c of candidateCols){ if (isTasksTbl && c===timeCol) continue; const dt = parseGenericDt(row[c]); if (!dt) continue; if (!chosen_dt || dt < chosen_dt){ chosen_dt = dt; display_when = formatDDMMYYYY_HHMM(dt); } }
+        }
+        if (!chosen_dt) continue;
+
+        // category (Label / title-like)
+        let category = '';
+        if (title_col){ const v = row[title_col]; if (typeof v==='string' && v.trim()) category = v.trim(); }
+        if (!category){
+          for (const c of cols){ const v = row[c]; if (typeof v==='string' && v.trim() && !DATE_COL_PATTERNS.test(c||'')){ category = v.trim(); break; } }
+        }
+
+        // content: только текст, без JSON
+        let content_val = '';
+        const contentCol = findAnyCI(cols, CONTENT_CANDIDATES);
+        if (contentCol){ const v = row[contentCol]; if (typeof v==='string' && v.trim()) content_val = v.trim(); }
+        if (!content_val){
+          // Фоллбэк: склеить все текстовые НЕ-дата поля
+          const parts = [];
+          for (const c of cols){
+            if (DATE_COL_PATTERNS.test(c||'')) continue;
+            const v = row[c];
+            if (typeof v === 'string'){
+              const s = v.trim();
+              if (s) parts.push(s);
+            }
+          }
+          content_val = parts.join(' ').trim();
+        }
+        if (!content_val) content_val = '';
+
+        records.push({ when_dt: chosen_dt, when_str: display_when || formatDDMMYYYY_HHMM(chosen_dt), category: category || '', content: content_val });
+      }
+    }
+
+    records.sort((a,b) => a.when_dt - b.when_dt);
+    return records;
+  }
+
+  function groupByDate(records){
+    const map = new Map(); const order = [];
+    for (const r of records){
+      const dt = r.when_dt.setZone(IL_ZONE);
+      const header = `${HEBREW_WEEKDAYS[dt.weekday]}, ${dt.toFormat('yyyy-MM-dd')}`;
+      if (!map.has(header)){ map.set(header, []); order.push(header); }
+      map.get(header).push(r);
+    }
+    return order.map(h => [h, map.get(h)]);
+  }
+
+  function render(groups){
+    const out = document.getElementById('out'); out.innerHTML = '';
+    const allRows = groups.flatMap(([_,rows]) => rows);
+    computeColWidths(allRows);
+
+    const info = document.createElement('div'); info.className='muted'; info.textContent='Разметка сгенерирована (Asia/Jerusalem).'; out.appendChild(info);
+
+    const nav = document.createElement('nav'); nav.className='toc'; nav.innerHTML = '<div class="toc-title">Dates</div><ul class="toc-list"></ul>'; const ul = nav.querySelector('ul');
+    const anchors = groups.map(([header,rows]) => ({ header, rows, aid: makeId(header) }));
+    for (const {header, aid} of anchors){ const li=document.createElement('li'); const a=document.createElement('a'); a.href = `#${aid}`; a.textContent = displayDate(header); li.appendChild(a); ul.appendChild(li); }
+    out.appendChild(nav);
+
+    for (const {header, rows, aid} of anchors){
+      const h2 = document.createElement('h2'); h2.id = aid; h2.textContent = header; out.appendChild(h2);
+      const tbl = document.createElement('table');
+      tbl.innerHTML = '<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>'+
+                      '<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>'+
+                      '<tbody></tbody>';
+      const tbody = tbl.querySelector('tbody');
+      for (const r of rows){
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td class="when">${esc(r.when_str)}</td><td class="cat">${esc(r.category)}</td><td class="content">${esc(r.content)}</td>`;
+        tbody.appendChild(tr);
+      }
+      out.appendChild(tbl);
+    }
+  }
+
+  async function loadDBFromSameFolder(){
+    const dbUrl = new URL('TaskControl.db', window.location.href).toString();
+    const SQL = await initSqlJs({ locateFile: file => `https://cdn.jsdelivr.net/npm/sql.js@1.10.2/dist/${file}` });
+    const resp = await fetch(dbUrl, { cache:'no-store' });
+    if (!resp.ok) throw new Error('HTTP '+resp.status+' '+resp.statusText);
+    const buf = await resp.arrayBuffer();
+    return new SQL.Database(new Uint8Array(buf));
+  }
+
+  // Фоллбэк: запросить файл у пользователя одним кликом/клавишей (без кнопок)
+  function showFallback(){
+    const overlay = document.getElementById('fallbackOverlay');
+    const file = document.getElementById('fileDb');
+    overlay.style.display = 'block';
+
+    const handler = async ()=>{
+      overlay.removeEventListener('click', handler);
+      window.removeEventListener('keydown', handler);
+      file.click();
+    };
+    overlay.addEventListener('click', handler);
+    window.addEventListener('keydown', handler);
+
+    file.onchange = async (e)=>{
+      const f = file.files && file.files[0];
+      if (!f) return;
+      const buf = await f.arrayBuffer();
+      const SQL = await initSqlJs({ locateFile: file => `https://cdn.jsdelivr.net/npm/sql.js@1.10.2/dist/${file}` });
+      const db = new SQL.Database(new Uint8Array(buf));
+      overlay.style.display = 'none';
+      const records = buildRecords(db);
+      const groups = groupByDate(records);
+      render(groups);
+    };
+  }
+
+  async function boot(){
+    try{
+      if (location.protocol === 'file:'){
+        // При file:// сразу показываем фоллбэк, чтобы не ловить "Failed to fetch"
+        showFallback();
+        return;
+      }
+      // HTTP/HTTPS — пробуем автозагрузку
+      const db = await loadDBFromSameFolder();
+      const records = buildRecords(db);
+      const groups = groupByDate(records);
+      render(groups);
+    }catch(err){
+      console.error(err);
+      // Если автозагрузка не удалась, показываем фоллбэк
+      showFallback();
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', boot);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+﻿1>------ Rebuild All started: Project: TaskControl, Configuration: Debug Any CPU ------
+1>D:\HOME\PROGRAMMING\DEV\C#\TaskControl\TaskControl\MarksForm.cs(44,29,44,31): warning CS0168: The variable 'ex' is declared but never used
+1>  TaskControl -> D:\HOME\PROGRAMMING\DEV\C#\TaskControl\TaskControl\bin\Debug\TaskControl.exe
+========== Rebuild All: 1 succeeded, 0 failed, 0 skipped ==========

@@ -1,0 +1,225 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{0BBC8EF0-E492-43E2-91D1-2FC0A4EF052D}|TaskControl\\SqlTaskControl.csproj|c:\\home\\programs\\c#\\task_control\\to github\\tasks_sheduler\\src\\taskcontrol\\taskcontrol\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0BBC8EF0-E492-43E2-91D1-2FC0A4EF052D}|TaskControl\\SqlTaskControl.csproj|solutionrelative:taskcontrol\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0BBC8EF0-E492-43E2-91D1-2FC0A4EF052D}|TaskControl\\SqlTaskControl.csproj|C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\taskcontrol\\sqloperation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0BBC8EF0-E492-43E2-91D1-2FC0A4EF052D}|TaskControl\\SqlTaskControl.csproj|solutionrelative:taskcontrol\\sqloperation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0BBC8EF0-E492-43E2-91D1-2FC0A4EF052D}|TaskControl\\SqlTaskControl.csproj|C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\taskcontrol\\properties\\resources.resx||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{0BBC8EF0-E492-43E2-91D1-2FC0A4EF052D}|TaskControl\\SqlTaskControl.csproj|solutionrelative:taskcontrol\\properties\\resources.resx||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0BBC8EF0-E492-43E2-91D1-2FC0A4EF052D}|TaskControl\\SqlTaskControl.csproj|C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\taskcontrol\\data.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0BBC8EF0-E492-43E2-91D1-2FC0A4EF052D}|TaskControl\\SqlTaskControl.csproj|solutionrelative:taskcontrol\\data.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{00000000-0000-0000-0000-000000000000}|\u003CSolution\u003E|SqlTaskControl||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0BBC8EF0-E492-43E2-91D1-2FC0A4EF052D}|TaskControl\\SqlTaskControl.csproj|C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\taskcontrol\\alarm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{0BBC8EF0-E492-43E2-91D1-2FC0A4EF052D}|TaskControl\\SqlTaskControl.csproj|solutionrelative:taskcontrol\\alarm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0BBC8EF0-E492-43E2-91D1-2FC0A4EF052D}|TaskControl\\SqlTaskControl.csproj|C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\taskcontrol\\alarm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0BBC8EF0-E492-43E2-91D1-2FC0A4EF052D}|TaskControl\\SqlTaskControl.csproj|solutionrelative:taskcontrol\\alarm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0BBC8EF0-E492-43E2-91D1-2FC0A4EF052D}|TaskControl\\SqlTaskControl.csproj|C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\taskcontrol\\alarm.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0BBC8EF0-E492-43E2-91D1-2FC0A4EF052D}|TaskControl\\SqlTaskControl.csproj|solutionrelative:taskcontrol\\alarm.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0BBC8EF0-E492-43E2-91D1-2FC0A4EF052D}|TaskControl\\SqlTaskControl.csproj|C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\taskcontrol\\taskform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0BBC8EF0-E492-43E2-91D1-2FC0A4EF052D}|TaskControl\\SqlTaskControl.csproj|solutionrelative:taskcontrol\\taskform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0BBC8EF0-E492-43E2-91D1-2FC0A4EF052D}|TaskControl\\SqlTaskControl.csproj|C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\taskcontrol\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{0BBC8EF0-E492-43E2-91D1-2FC0A4EF052D}|TaskControl\\SqlTaskControl.csproj|solutionrelative:taskcontrol\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0BBC8EF0-E492-43E2-91D1-2FC0A4EF052D}|TaskControl\\SqlTaskControl.csproj|C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\taskcontrol\\form1.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0BBC8EF0-E492-43E2-91D1-2FC0A4EF052D}|TaskControl\\SqlTaskControl.csproj|solutionrelative:taskcontrol\\form1.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0BBC8EF0-E492-43E2-91D1-2FC0A4EF052D}|TaskControl\\SqlTaskControl.csproj|C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\taskcontrol\\marksform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{0BBC8EF0-E492-43E2-91D1-2FC0A4EF052D}|TaskControl\\SqlTaskControl.csproj|solutionrelative:taskcontrol\\marksform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0BBC8EF0-E492-43E2-91D1-2FC0A4EF052D}|TaskControl\\SqlTaskControl.csproj|C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\taskcontrol\\task.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0BBC8EF0-E492-43E2-91D1-2FC0A4EF052D}|TaskControl\\SqlTaskControl.csproj|solutionrelative:taskcontrol\\task.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 9,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Alarm.cs",
+              "DocumentMoniker": "C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\TaskControl\\Alarm.cs",
+              "RelativeDocumentMoniker": "TaskControl\\Alarm.cs",
+              "ToolTip": "C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\TaskControl\\Alarm.cs",
+              "RelativeToolTip": "TaskControl\\Alarm.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAwwB0AAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-09T11:33:20.313Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Alarm.cs [Design]",
+              "DocumentMoniker": "C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\TaskControl\\Alarm.cs",
+              "RelativeDocumentMoniker": "TaskControl\\Alarm.cs",
+              "ToolTip": "C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\dev\\TaskControl\\TaskControl\\Alarm.cs [Design]",
+              "RelativeToolTip": "..\\..\\..\\..\\dev\\TaskControl\\TaskControl\\Alarm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-09T11:33:15.483Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "MarksForm.cs [Design]",
+              "DocumentMoniker": "C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\TaskControl\\MarksForm.cs",
+              "RelativeDocumentMoniker": "TaskControl\\MarksForm.cs",
+              "ToolTip": "C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\dev\\09-12-25 01\\TaskControl\\TaskControl\\MarksForm.cs [Design]",
+              "RelativeToolTip": "..\\..\\..\\..\\dev\\09-12-25 01\\TaskControl\\TaskControl\\MarksForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-09T09:48:41.267Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Form1.Designer.cs",
+              "DocumentMoniker": "C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\TaskControl\\Form1.Designer.cs",
+              "RelativeDocumentMoniker": "TaskControl\\Form1.Designer.cs",
+              "ToolTip": "C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\TaskControl\\Form1.Designer.cs",
+              "RelativeToolTip": "TaskControl\\Form1.Designer.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAUwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-09T09:48:26.634Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Form1.cs [Design]",
+              "DocumentMoniker": "C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\TaskControl\\Form1.cs",
+              "RelativeDocumentMoniker": "TaskControl\\Form1.cs",
+              "ToolTip": "C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\TaskControl\\Form1.cs [Design]",
+              "RelativeToolTip": "TaskControl\\Form1.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-19T08:22:49.66Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "SqlOperation.cs",
+              "DocumentMoniker": "C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\TaskControl\\SqlOperation.cs",
+              "RelativeDocumentMoniker": "TaskControl\\SqlOperation.cs",
+              "ToolTip": "C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\TaskControl\\SqlOperation.cs",
+              "RelativeToolTip": "TaskControl\\SqlOperation.cs",
+              "ViewState": "AgIAANsAAAAAAAAAAAAmwO0AAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-01T12:51:47.79Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Task.cs",
+              "DocumentMoniker": "C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\TaskControl\\Task.cs",
+              "RelativeDocumentMoniker": "TaskControl\\Task.cs",
+              "ToolTip": "C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\TaskControl\\Task.cs",
+              "RelativeToolTip": "TaskControl\\Task.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-19T08:22:34.086Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "TaskForm.cs",
+              "DocumentMoniker": "C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\TaskControl\\TaskForm.cs",
+              "RelativeDocumentMoniker": "TaskControl\\TaskForm.cs",
+              "ToolTip": "C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\TaskControl\\TaskForm.cs",
+              "RelativeToolTip": "TaskControl\\TaskForm.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAADwvycAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-19T08:04:34.435Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "SqlTaskControl",
+              "DocumentMoniker": "C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\TaskControl\\SqlTaskControl.csproj",
+              "RelativeDocumentMoniker": "TaskControl\\SqlTaskControl.csproj",
+              "ToolTip": "C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\TaskControl\\SqlTaskControl.csproj",
+              "RelativeToolTip": "TaskControl\\SqlTaskControl.csproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-04-22T16:15:40.095Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Form1.cs",
+              "DocumentMoniker": "C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\TaskControl\\Form1.cs",
+              "RelativeDocumentMoniker": "TaskControl\\Form1.cs",
+              "ToolTip": "C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\TaskControl\\Form1.cs",
+              "RelativeToolTip": "TaskControl\\Form1.cs",
+              "ViewState": "AgIAAGMBAAAAAAAAAAAMwHwBAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-01T12:53:49.896Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Data.cs",
+              "DocumentMoniker": "C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\TaskControl\\Data.cs",
+              "RelativeDocumentMoniker": "TaskControl\\Data.cs",
+              "ToolTip": "C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\TaskControl\\Data.cs",
+              "RelativeToolTip": "TaskControl\\Data.cs",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAmwDwAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-01T12:51:53.048Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Resources.resx",
+              "DocumentMoniker": "C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\TaskControl\\Properties\\Resources.resx",
+              "RelativeDocumentMoniker": "TaskControl\\Properties\\Resources.resx",
+              "ToolTip": "C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\TaskControl\\Properties\\Resources.resx",
+              "RelativeToolTip": "TaskControl\\Properties\\Resources.resx",
+              "ViewState": "AgIAAGoAAAAAAAAAAAAewH0AAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
+              "WhenOpened": "2025-12-09T16:09:43.913Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Alarm.Designer.cs",
+              "DocumentMoniker": "C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\TaskControl\\Alarm.Designer.cs",
+              "RelativeDocumentMoniker": "TaskControl\\Alarm.Designer.cs",
+              "ToolTip": "C:\\HOME\\PROGRAMS\\C#\\TASK_CONTROL\\TO GITHUB\\TASKS_SHEDULER\\src\\TaskControl\\TaskControl\\Alarm.Designer.cs",
+              "RelativeToolTip": "TaskControl\\Alarm.Designer.cs",
+              "ViewState": "AgIAAHUAAAAAAAAAAAAhwIgAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-09T11:44:39.344Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

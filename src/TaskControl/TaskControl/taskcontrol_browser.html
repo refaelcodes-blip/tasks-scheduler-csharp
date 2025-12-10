@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="he" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TaskControl — Structured View (HTML‑only)</title>
+  <style>
+    :root {
+      --w-when: 14ch;  /* динамически обновится */
+      --w-cat:  24ch;  /* динамически обновится */
+    }
+    html, body { height: 100%; }
+    body {
+      margin: 24px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height: 1.45;
+      color: #111;
+      background: #fff;
+      direction: ltr;
+      text-align: left;
+    }
+    .topbar {
+      display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+      padding: 12px; border: 1px solid #e6e6e6; border-radius: 10px; background: #fafafa;
+      margin-bottom: 16px;
+    }
+    .btn { display: inline-block; padding: 8px 12px; border-radius: 8px; border: 1px solid #ddd; background: #fff; cursor: pointer; }
+    .btn:hover { background: #f6f6f6; }
+    .muted { color: #666; font-size: 12px; }
+
+    #dropzone {
+      border: 2px dashed #ccc; border-radius: 12px; padding: 12px 16px;
+    }
+    #dropzone.dragover { background: #f0f7ff; border-color: #89b4ff; }
+
+    h2 { margin: 28px 0 8px; text-align: center; }
+    table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+    th, td { border: 1px solid #ddd; padding: 8px 10px; vertical-align: top; }
+    th { text-align: left; background: #f6f6f6; }
+    tr:nth-child(even) td { background: #fafafa; }
+
+    .toc { margin: 0 0 16px 0; }
+    .toc-title { font-weight: 600; margin: 0 0 6px; }
+    .toc-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .toc-list a { text-decoration: none; border: 1px solid #ddd; padding: 4px 8px; border-radius: 6px; }
+    .toc-list a:hover { background: #f6f6f6; }
+
+    col.c-when { width: var(--w-when); }
+    col.c-cat  { width: var(--w-cat); }
+    col.c-content { width: auto; }
+    td.when, th.when, td.cat, th.cat { white-space: nowrap; }
+    td.content, th.content { white-space: normal; }
+
+    #out > .muted { margin-bottom: 12px; }
+  </style>
+  <!-- Luxon для работы с часовыми поясами -->
+  <script src="https://cdn.jsdelivr.net/npm/luxon@3/build/global/luxon.min.js"></script>
+  <!-- sql.js (SQLite в браузере) -->
+  <script src="https://cdn.jsdelivr.net/npm/sql.js@1.10.2/dist/sql-wasm.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="muted">Зона времени: Asia/Jerusalem</div>
+    <label class="btn" for="file">Загрузить файл SQLite (.db)</label>
+    <input type="file" id="file" accept=".db,.sqlite,.sqlite3" style="display:none" />
+    <button id="downloadBtn" class="btn" title="Скачать текущую разметку в один HTML">Скачать HTML-снимок</button>
+    <div id="dropzone" class="muted" title="Можно перетащить TaskControl.db сюда">или перетащите сюда свой TaskControl.db</div>
+  </div>
+
+  <div id="out">
+    <div class="muted">Ожидается загрузка базы данных SQLite (например, <code>TaskControl.db</code>). Ничего никуда не отправляется — вся обработка в браузере.</div>
+  </div>
+
+<script>
+(function(){
+  const { DateTime } = luxon;
+  const IL_ZONE = 'Asia/Jerusalem';
+
+  const TITLE_CANDIDATES = ["title","name","task","summary","subject","caption","header","text","todo","item"];
+  const CONTENT_CANDIDATES = ["content","details","description","note","notes","body","message","subject","text"];
+  const DATE_COL_PATTERNS = /(date|due|start|end|when|time|deadline|schedule|scheduled|reminder|at|on|created|updated|timestamp|dt)/i;
+
+  const HEBREW_WEEKDAYS = {
+    // Luxon weekday: 1..7 (Mon..Sun)
+    1: "יום שני",
+    2: "יום שלישי",
+    3: "יום רביעי",
+    4: "יום חמישי",
+    5: "יום שישי",
+    6: "שבת",
+    7: "יום ראשון"
+  };
+
+  function esc(s){ return s==null ? '' : String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[m])); }
+  function makeId(h){ return 'd-' + h.replace(/[^A-Za-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
+  function displayDate(header){ const m = header.match(/(\d{4}-\d{2}-\d{2})/); return m ? m[1] : header; }
+
+  // Строгое парсирование формата "dd-MM-yyyy HH:mm" для TasksTbl.Time
+  function parseTasksTimeStrict(value){
+    if (value == null) return null;
+    let s = String(value).trim();
+    if (!s) return null;
+    const dt = DateTime.fromFormat(s, 'dd-MM-yyyy HH:mm', { zone: IL_ZONE, setZone: true, locale: 'ru' });
+    return dt.isValid ? dt : null;
+  }
+
+  // Общий парсер дат из строк/чисел; пытается имитировать логику Python-версии
+  function parseGenericDt(value){
+    if (value == null) return null;
+
+    // Числа: timestamp сек/мс
+    if (typeof value === 'number'){ 
+      try {
+        if (Math.abs(value) > 1e12) { // мс
+          const dt = DateTime.fromMillis(value, { zone: 'utc' }).setZone(IL_ZONE);
+          if (dt.isValid) return dt;
+        } else if (Math.abs(value) > 1e5) { // сек
+          const dt = DateTime.fromSeconds(value, { zone: 'utc' }).setZone(IL_ZONE);
+          if (dt.isValid) return dt;
+        }
+      } catch(e){}
+    }
+
+    // Строки
+    const s = String(value).trim();
+    if (!s) return null;
+
+    // Пробуем ISO сначала
+    let iso = s.replace('T',' ').replace(/\//g,'-');
+    // fromISO поймёт классические ISO; если нет — используем fromFormat
+    let dtISO = DateTime.fromISO(s, { zone: IL_ZONE, setZone: true });
+    if (dtISO.isValid) return dtISO;
+
+    // Набор форматов, как в Python-скрипте
+    const fmts = [
+      'yyyy-MM-dd HH:mm', 'dd-MM-yyyy HH:mm', 'yyyy-MM-dd', 'dd-MM-yyyy', 'dd.MM.yyyy', 'yyyy.MM.dd'
+    ];
+    for (const f of fmts){
+      const dt = DateTime.fromFormat(iso, f, { zone: IL_ZONE, setZone: true, locale: 'ru' });
+      if (dt.isValid) return dt;
+    }
+    return null;
+  }
+
+  function formatDDMMYYYY_HHMM(dt){
+    return dt.setZone(IL_ZONE).toFormat('dd-MM-yyyy HH:mm');
+  }
+
+  function computeColWidths(allRows){
+    let maxWhen = 10, maxCat = 8;
+    for (const r of allRows){
+      maxWhen = Math.max(maxWhen, (r.when_str||'').length + 1);
+      maxCat  = Math.max(maxCat,  ((r.category||'')+ '').length + 10);
+    }
+    document.documentElement.style.setProperty('--w-when', maxWhen + 'ch');
+    document.documentElement.style.setProperty('--w-cat',  maxCat  + 'ch');
+  }
+
+  function buildRecords(db){
+    const records = [];
+
+    // Получаем список таблиц
+    const tablesRes = db.exec("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name;");
+    const tables = (tablesRes.length ? tablesRes[0].values.map(v => String(v[0])) : []);
+
+    for (const t of tables){
+      let res;
+      try {
+        res = db.exec(`SELECT * FROM '${t}'`);
+      } catch(e){ continue; }
+      if (!res.length) continue;
+
+      const cols = res[0].columns || [];
+      const rows = res[0].values || [];
+      if (!rows.length) continue;
+
+      const candidateCols = cols.filter(c => DATE_COL_PATTERNS.test(c || ''));
+      if (cols.includes('Time') && !candidateCols.includes('Time')) candidateCols.push('Time');
+
+      const title_col = TITLE_CANDIDATES.find(c => cols.includes(c));
+      const isTasksTbl = (t === 'TasksTbl');
+
+      for (const rowVals of rows){
+        const row = Object.fromEntries(cols.map((c,i) => [c, rowVals[i]]));
+
+        let chosen_dt = null; // Luxon DateTime
+        let display_when = null;
+
+        if (isTasksTbl && cols.includes('Time')){
+          const dt = parseTasksTimeStrict(row['Time']);
+          if (dt){
+            chosen_dt = dt;
+            const s = row['Time'];
+            display_when = (typeof s === 'string' && s.trim()) ? s.trim() : formatDDMMYYYY_HHMM(dt);
+          }
+        }
+
+        if (!chosen_dt){
+          for (const c of candidateCols){
+            if (isTasksTbl && c === 'Time') continue; // уже рассмотрели
+            const dt = parseGenericDt(row[c]);
+            if (!dt) continue;
+            if (!chosen_dt || dt < chosen_dt){
+              chosen_dt = dt;
+              display_when = formatDDMMYYYY_HHMM(dt);
+            }
+          }
+        }
+
+        if (!chosen_dt) continue; // пропускаем строки без дат
+
+        // category
+        let category = '';
+        if (title_col){
+          const v = row[title_col];
+          if (typeof v === 'string' && v.trim()) category = v.trim();
+        }
+        if (!category){
+          for (const c of cols){
+            const v = row[c];
+            if (typeof v === 'string' && v.trim() && !DATE_COL_PATTERNS.test(c || '')){ category = v.trim(); break; }
+          }
+        }
+
+        // content
+        let content_val = null;
+        if (cols.includes('content')){
+          const v = row['content'];
+          if (typeof v === 'string' && v.trim()) content_val = v.trim();
+        }
+        if (content_val == null){
+          for (const key of CONTENT_CANDIDATES){
+            if (!cols.includes(key)) continue;
+            const v = row[key];
+            if (typeof v === 'string' && v.trim()){ content_val = v.trim(); break; }
+          }
+        }
+        if (content_val == null){
+          try { content_val = JSON.stringify(row, null, 0).slice(0,300); }
+          catch(e){ content_val = '(no content)'; }
+        }
+
+        records.push({
+          when_dt: chosen_dt, // Luxon
+          when_str: display_when || formatDDMMYYYY_HHMM(chosen_dt),
+          category: category || '',
+          content: content_val || ''
+        });
+      }
+    }
+
+    // Сортировка по времени возрастанию
+    records.sort((a,b) => a.when_dt - b.when_dt);
+    return records;
+  }
+
+  function groupByDate(records){
+    const map = new Map(); // header -> rows
+    const order = []; // чтобы сохранить порядок
+
+    for (const r of records){
+      const dt = r.when_dt.setZone(IL_ZONE);
+      const weekday = HEBREW_WEEKDAYS[dt.weekday]; // 1..7
+      const dateIso = dt.toFormat('yyyy-MM-dd');
+      const header = `${weekday}, ${dateIso}`;
+      if (!map.has(header)){ map.set(header, []); order.push(header); }
+      map.get(header).push(r);
+    }
+
+    return order.map(h => [h, map.get(h)]);
+  }
+
+  function render(groups){
+    const out = document.getElementById('out');
+    out.innerHTML = '';
+
+    const allRows = groups.flatMap(([_,rows]) => rows);
+    computeColWidths(allRows);
+
+    const info = document.createElement('div');
+    info.className = 'muted';
+    info.textContent = 'Марк‑ап сгенерирован в зоне Asia/Jerusalem';
+    out.appendChild(info);
+
+    // TOC
+    const nav = document.createElement('nav');
+    nav.className = 'toc';
+    nav.innerHTML = '<div class="toc-title">Dates</div><ul class="toc-list"></ul>';
+    const ul = nav.querySelector('ul');
+
+    const anchors = groups.map(([header, rows]) => ({ header, rows, aid: makeId(header) }));
+
+    for (const {header, aid} of anchors){
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = `#${aid}`;
+      a.textContent = displayDate(header);
+      li.appendChild(a);
+      ul.appendChild(li);
+    }
+    out.appendChild(nav);
+
+    // Sections
+    for (const {header, rows, aid} of anchors){
+      const h2 = document.createElement('h2');
+      h2.id = aid;
+      h2.textContent = header;
+      out.appendChild(h2);
+
+      const tbl = document.createElement('table');
+      tbl.innerHTML = (
+        '<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>'+
+        '<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>'+
+        '<tbody></tbody>'
+      );
+      const tbody = tbl.querySelector('tbody');
+
+      for (const r of rows){
+        const tr = document.createElement('tr');
+        tr.innerHTML = (
+          `<td class="when">${esc(r.when_str)}</td>`+
+          `<td class="cat">${esc(r.category)}</td>`+
+          `<td class="content">${esc(r.content)}</td>`
+        );
+        tbody.appendChild(tr);
+      }
+      out.appendChild(tbl);
+    }
+  }
+
+  // Скачать текущую страницу как цельный HTML (со стилями и данными)
+  function downloadSnapshot(){
+    const html = `<!DOCTYPE html>` + document.documentElement.outerHTML;
+    const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'TaskControl_structured.html';
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  // Загрузка файла: input и drag&drop
+  function hookFileLoading(dbBytes){
+    const SQLPromise = initSqlJs({ locateFile: file => `https://cdn.jsdelivr.net/npm/sql.js@1.10.2/dist/${file}` });
+    SQLPromise.then(SQL => {
+      const db = new SQL.Database(new Uint8Array(dbBytes));
+      const records = buildRecords(db);
+      const groups = groupByDate(records);
+      render(groups);
+    }).catch(err => {
+      console.error(err);
+      document.getElementById('out').innerHTML = '<div class="muted">Ошибка загрузки SQL.js или БД: '+esc(err)+"</div>";
+    });
+  }
+
+  const fileInput = document.getElementById('file');
+  fileInput.addEventListener('change', async (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const buf = await f.arrayBuffer();
+    hookFileLoading(buf);
+  });
+
+  const drop = document.getElementById('dropzone');
+  drop.addEventListener('dragover', (e)=>{ e.preventDefault(); drop.classList.add('dragover'); });
+  drop.addEventListener('dragleave', ()=> drop.classList.remove('dragover'));
+  drop.addEventListener('drop', async (e)=>{
+    e.preventDefault(); drop.classList.remove('dragover');
+    const f = e.dataTransfer.files && e.dataTransfer.files[0];
+    if (!f) return;
+    const buf = await f.arrayBuffer();
+    hookFileLoading(buf);
+  });
+
+  document.getElementById('downloadBtn').addEventListener('click', downloadSnapshot);
+})();
+</script>
+</body>
+</html>

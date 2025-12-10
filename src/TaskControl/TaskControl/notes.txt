@@ -1,0 +1,39 @@
+﻿private void TasksForm_SizeChanged(object sender, EventArgs e)
+        {
+           
+            if (FormWindowState.Minimized == WindowState)
+            {
+                TaskControl.Icon = SystemIcons.Asterisk; 
+                TaskControl.BalloonTipIcon = ToolTipIcon.Info;
+                // задаем DESCRIPTION подсказки
+                TaskControl.BalloonTipText = "Нажмите, чтобы отобразить окно";
+                // устанавливаем зголовк
+                TaskControl.BalloonTipTitle = "Подсказка";
+                // отображаем подсказку 12 секунд
+                TaskControl.ShowBalloonTip(10);
+                this.ShowInTaskbar = false;
+              
+               // this.WindowState = FormWindowState.Normal;
+               // this.Activate();
+                 this.Hide();
+            }
+            else if (FormWindowState.Normal == this.WindowState)
+            {
+                TaskControl.Visible = false;
+            }
+
+        }
+
+        private void TaskControl_DoubleClick(object sender, EventArgs e)
+        {
+            /*    
+            WindowState = FormWindowState.Normal;
+            this.Show();
+            */
+          //  if (this.WindowState == FormWindowState.Minimized)
+                this.WindowState = FormWindowState.Normal;
+
+            // Activate the form.
+            this.Activate();
+           // this.Show();
+        }

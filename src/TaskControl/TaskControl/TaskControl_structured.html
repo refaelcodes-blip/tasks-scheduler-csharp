@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="he" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<title>משימות — תצוגה מרוכזת</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+
+:root {
+  --w-when: 17ch;
+  --w-cat:  23ch;
+}
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  margin: 24px; line-height: 1.45; direction: ltr; text-align: left;
+}
+h2 { margin: 28px 0 8px; text-align: center; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+th, td { border: 1px solid #ddd; padding: 8px 10px; vertical-align: top; }
+th { text-align: left; background: #f6f6f6; }
+tr:nth-child(even) td { background: #fafafa; }
+.muted { color: #666; font-size: 12px; margin-bottom: 16px; }
+
+.toc { margin-bottom: 16px; }
+.toc-title { font-weight: 600; margin: 0 0 6px; }
+.toc-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.toc-list a { text-decoration: none; border: 1px solid #ddd; padding: 4px 8px; border-radius: 6px; }
+.toc-list a:hover { background: #f6f6f6; }
+
+col.c-when { width: var(--w-when); }
+col.c-cat  { width: var(--w-cat); }
+col.c-content { width: auto; }
+td.when, th.when, td.cat, th.cat { white-space: nowrap; }
+td.content, th.content { white-space: normal; }
+
+</style>
+</head>
+<body>
+<div class="muted">מופק באזור זמן Asia/Jerusalem</div>
+<nav class="toc"><div class="toc-title">Dates</div><ul class="toc-list"><li><a href="#d-2025-12-08">2025-12-08</a></li><li><a href="#d-2025-12-09">2025-12-09</a></li><li><a href="#d-2025-12-10">2025-12-10</a></li><li><a href="#d-2025-12-11">2025-12-11</a></li><li><a href="#d-2025-12-12">2025-12-12</a></li><li><a href="#d-2025-12-13">2025-12-13</a></li><li><a href="#d-2025-12-14">2025-12-14</a></li><li><a href="#d-2025-12-15">2025-12-15</a></li><li><a href="#d-2025-12-16">2025-12-16</a></li><li><a href="#d-2025-12-17">2025-12-17</a></li><li><a href="#d-2025-12-18">2025-12-18</a></li><li><a href="#d-2025-12-19">2025-12-19</a></li><li><a href="#d-2025-12-20">2025-12-20</a></li><li><a href="#d-2025-12-21">2025-12-21</a></li><li><a href="#d-2025-12-28">2025-12-28</a></li><li><a href="#d-2025-12-31">2025-12-31</a></li><li><a href="#d-2026-01-01">2026-01-01</a></li><li><a href="#d-2026-01-03">2026-01-03</a></li><li><a href="#d-2026-01-04">2026-01-04</a></li><li><a href="#d-2026-01-05">2026-01-05</a></li><li><a href="#d-2026-01-12">2026-01-12</a></li><li><a href="#d-2026-01-14">2026-01-14</a></li><li><a href="#d-2026-01-17">2026-01-17</a></li><li><a href="#d-2026-01-18">2026-01-18</a></li><li><a href="#d-2026-01-26">2026-01-26</a></li><li><a href="#d-2026-02-01">2026-02-01</a></li><li><a href="#d-2026-02-02">2026-02-02</a></li><li><a href="#d-2026-02-05">2026-02-05</a></li><li><a href="#d-2026-02-07">2026-02-07</a></li><li><a href="#d-2026-02-13">2026-02-13</a></li><li><a href="#d-2026-02-15">2026-02-15</a></li><li><a href="#d-2026-02-17">2026-02-17</a></li><li><a href="#d-2026-02-19">2026-02-19</a></li><li><a href="#d-2026-02-20">2026-02-20</a></li><li><a href="#d-2026-02-28">2026-02-28</a></li><li><a href="#d-2026-03-01">2026-03-01</a></li><li><a href="#d-2026-03-02">2026-03-02</a></li><li><a href="#d-2026-03-07">2026-03-07</a></li><li><a href="#d-2026-03-10">2026-03-10</a></li><li><a href="#d-2026-03-18">2026-03-18</a></li><li><a href="#d-2026-03-19">2026-03-19</a></li><li><a href="#d-2026-03-20">2026-03-20</a></li><li><a href="#d-2026-03-22">2026-03-22</a></li><li><a href="#d-2026-03-24">2026-03-24</a></li><li><a href="#d-2026-03-26">2026-03-26</a></li><li><a href="#d-2026-04-01">2026-04-01</a></li><li><a href="#d-2026-04-06">2026-04-06</a></li><li><a href="#d-2026-04-07">2026-04-07</a></li><li><a href="#d-2026-04-09">2026-04-09</a></li><li><a href="#d-2026-04-10">2026-04-10</a></li><li><a href="#d-2026-04-11">2026-04-11</a></li><li><a href="#d-2026-04-13">2026-04-13</a></li><li><a href="#d-2026-04-14">2026-04-14</a></li><li><a href="#d-2026-04-17">2026-04-17</a></li><li><a href="#d-2026-04-20">2026-04-20</a></li><li><a href="#d-2026-04-22">2026-04-22</a></li><li><a href="#d-2026-04-30">2026-04-30</a></li><li><a href="#d-2026-05-04">2026-05-04</a></li><li><a href="#d-2026-05-16">2026-05-16</a></li><li><a href="#d-2026-05-17">2026-05-17</a></li><li><a href="#d-2026-05-18">2026-05-18</a></li><li><a href="#d-2026-05-20">2026-05-20</a></li><li><a href="#d-2026-05-21">2026-05-21</a></li><li><a href="#d-2026-05-24">2026-05-24</a></li><li><a href="#d-2026-05-25">2026-05-25</a></li><li><a href="#d-2026-05-28">2026-05-28</a></li><li><a href="#d-2026-05-29">2026-05-29</a></li><li><a href="#d-2026-05-30">2026-05-30</a></li><li><a href="#d-2026-06-11">2026-06-11</a></li><li><a href="#d-2026-06-15">2026-06-15</a></li><li><a href="#d-2026-06-18">2026-06-18</a></li><li><a href="#d-2026-06-21">2026-06-21</a></li><li><a href="#d-2026-07-01">2026-07-01</a></li><li><a href="#d-2026-07-05">2026-07-05</a></li><li><a href="#d-2026-07-06">2026-07-06</a></li><li><a href="#d-2026-07-08">2026-07-08</a></li><li><a href="#d-2026-07-10">2026-07-10</a></li><li><a href="#d-2026-07-12">2026-07-12</a></li><li><a href="#d-2026-07-14">2026-07-14</a></li><li><a href="#d-2026-07-15">2026-07-15</a></li><li><a href="#d-2026-07-22">2026-07-22</a></li><li><a href="#d-2026-07-24">2026-07-24</a></li><li><a href="#d-2026-07-28">2026-07-28</a></li><li><a href="#d-2026-08-13">2026-08-13</a></li><li><a href="#d-2026-08-18">2026-08-18</a></li><li><a href="#d-2026-08-20">2026-08-20</a></li><li><a href="#d-2026-08-21">2026-08-21</a></li><li><a href="#d-2026-08-27">2026-08-27</a></li><li><a href="#d-2026-08-28">2026-08-28</a></li><li><a href="#d-2026-08-30">2026-08-30</a></li><li><a href="#d-2026-09-06">2026-09-06</a></li><li><a href="#d-2026-09-11">2026-09-11</a></li><li><a href="#d-2026-09-20">2026-09-20</a></li><li><a href="#d-2026-09-25">2026-09-25</a></li><li><a href="#d-2026-10-02">2026-10-02</a></li><li><a href="#d-2026-10-09">2026-10-09</a></li><li><a href="#d-2026-10-11">2026-10-11</a></li><li><a href="#d-2026-10-21">2026-10-21</a></li><li><a href="#d-2026-10-31">2026-10-31</a></li><li><a href="#d-2026-11-20">2026-11-20</a></li><li><a href="#d-2026-12-07">2026-12-07</a></li><li><a href="#d-2027-03-25">2027-03-25</a></li><li><a href="#d-2027-12-13">2027-12-13</a></li><li><a href="#d-2028-03-17">2028-03-17</a></li><li><a href="#d-2030-08-31">2030-08-31</a></li></ul></nav><h2 id="d-2025-12-08">יום שני, 2025-12-08</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">08-12-2025 09:00</td><td class="cat">ОБЩЕЕ</td><td class="content">papa</td></tr>
+<tr><td class="when">08-12-2025 16:50</td><td class="cat">ОБЩЕЕ</td><td class="content">Riva</td></tr>
+<tr><td class="when">08-12-2025 17:59</td><td class="cat">ФИНАНСЫ</td><td class="content">לשכת התעסוקה בין 8 ל 14 לכל חודש בין שעות 10:30 ל-13       эскалатор - 2ой этаж,пройти проверку ,лифт - 2ой этаж</td></tr>
+</tbody>
+</table>
+<h2 id="d-2025-12-09">יום שלישי, 2025-12-09</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">09-12-2025 06:47</td><td class="cat">ЗДОРОВЬЕ</td><td class="content">витамины</td></tr>
+</tbody>
+</table>
+<h2 id="d-2025-12-10">יום רביעי, 2025-12-10</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">10-12-2025 17:22</td><td class="cat">ОБЕД</td><td class="content">Вытащить мясо из морозилки</td></tr>
+</tbody>
+</table>
+<h2 id="d-2025-12-11">יום חמישי, 2025-12-11</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">11-12-2025 16:27</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">папа 11 декабря день рождения</td></tr>
+<tr><td class="when">11-12-2025 16:39</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Валера день рождения 11 декабря</td></tr>
+</tbody>
+</table>
+<h2 id="d-2025-12-12">יום שישי, 2025-12-12</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">12-12-2025 11:52</td><td class="cat">ОБЕД</td><td class="content">Mara</td></tr>
+<tr><td class="when">12-12-2025 13:57</td><td class="cat">ФИНАНСЫ</td><td class="content">ביטוח לאומי</td></tr>
+</tbody>
+</table>
+<h2 id="d-2025-12-13">שבת, 2025-12-13</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">13-12-2025 06:47</td><td class="cat">ЗДОРОВЬЕ</td><td class="content">витамины</td></tr>
+<tr><td class="when">13-12-2025 18:17</td><td class="cat">САЛЬ ШИКУМ</td><td class="content">עדי מקשיבים נט   14-12-25 12:30</td></tr>
+</tbody>
+</table>
+<h2 id="d-2025-12-14">יום ראשון, 2025-12-14</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">14-12-2025 07:16</td><td class="cat">САЛЬ ШИКУМ</td><td class="content">עדי מקשיבים נט   14-12-25 12:30</td></tr>
+<tr><td class="when">14-12-2025 10:00</td><td class="cat">ПРАЗДНИК</td><td class="content">חנוכה — נר 1</td></tr>
+</tbody>
+</table>
+<h2 id="d-2025-12-15">יום שני, 2025-12-15</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">15-12-2025 10:00</td><td class="cat">ПРАЗДНИК</td><td class="content">חנוכה — נר 2</td></tr>
+<tr><td class="when">15-12-2025 18:52</td><td class="cat">ЗДОРОВЬЕ</td><td class="content">рецепт для JARDIANCE DUO ,OMACOR CAP</td></tr>
+<tr><td class="when">15-12-2025 19:40</td><td class="cat">ФИНАНСЫ</td><td class="content">2go</td></tr>
+</tbody>
+</table>
+<h2 id="d-2025-12-16">יום שלישי, 2025-12-16</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">16-12-2025 10:00</td><td class="cat">ПРАЗДНИК</td><td class="content">חנוכה — נר 3</td></tr>
+</tbody>
+</table>
+<h2 id="d-2025-12-17">יום רביעי, 2025-12-17</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">17-12-2025 10:00</td><td class="cat">ПРАЗДНИК</td><td class="content">חנוכה — נר 4</td></tr>
+<tr><td class="when">17-12-2025 18:32</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Алан день рождения 17 декабря   2017</td></tr>
+</tbody>
+</table>
+<h2 id="d-2025-12-18">יום חמישי, 2025-12-18</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">18-12-2025 10:00</td><td class="cat">ПРАЗДНИК</td><td class="content">חנוכה — נר 5</td></tr>
+</tbody>
+</table>
+<h2 id="d-2025-12-19">יום שישי, 2025-12-19</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">19-12-2025 10:00</td><td class="cat">ПРАЗДНИК</td><td class="content">חנוכה — נר 6</td></tr>
+</tbody>
+</table>
+<h2 id="d-2025-12-20">שבת, 2025-12-20</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">20-12-2025 10:00</td><td class="cat">ראש חודש</td><td class="content">ראש חודש טבת</td></tr>
+<tr><td class="when">20-12-2025 10:00</td><td class="cat">ПРАЗДНИК</td><td class="content">חנוכה — נר 7</td></tr>
+</tbody>
+</table>
+<h2 id="d-2025-12-21">יום ראשון, 2025-12-21</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">21-12-2025 10:00</td><td class="cat">ПРАЗДНИК</td><td class="content">חנוכה — נר 8</td></tr>
+</tbody>
+</table>
+<h2 id="d-2025-12-28">יום ראשון, 2025-12-28</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">28-12-2025 11:16</td><td class="cat">ФИНАНСЫ</td><td class="content">ФИНАНСЫ</td></tr>
+<tr><td class="when">28-12-2025 16:21</td><td class="cat">ФИНАНСЫ</td><td class="content">15-12-25 מענק עבודה	369</td></tr>
+</tbody>
+</table>
+<h2 id="d-2025-12-31">יום רביעי, 2025-12-31</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">31-12-2025 18:42</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Эмили день рождения 31 декабря</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-01-01">יום חמישי, 2026-01-01</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">01-01-2026 10:40</td><td class="cat">ОБЩЕЕ</td><td class="content">TASK UNIFIER   boookmarks   обновить кухонные принадлежности протереть компьютер</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-01-03">שבת, 2026-01-03</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">03-01-2026 20:34</td><td class="cat">ЗДОРОВЬЕ</td><td class="content">גב_ גרינבוים קארין  04-01 08:15  ולנברג ראול 32</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-01-04">יום ראשון, 2026-01-04</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">04-01-2026 07:02</td><td class="cat">ЗДОРОВЬЕ</td><td class="content">גב_ גרינבוים קארין  04-01 08:15  ולנברג ראול 32</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-01-05">יום שני, 2026-01-05</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">05-01-2026 18:34</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Синтия  05-01</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-01-12">יום שני, 2026-01-12</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">12-01-2026 15:04</td><td class="cat">ЗДОРОВЬЕ</td><td class="content">Проверить наличие таблеток от сахарного диабета до 16 января</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-01-14">יום רביעי, 2026-01-14</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">14-01-2026 19:40</td><td class="cat">ЗДОРОВЬЕ</td><td class="content">דוקטור דורית אורפז   תורך נקבע ל  15/01/26  10:20</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-01-17">שבת, 2026-01-17</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">17-01-2026 18:33</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Рива день рождения 17 января</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-01-18">יום ראשון, 2026-01-18</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">18-01-2026 10:00</td><td class="cat">ראש חודש</td><td class="content">ראש חודש שבט</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-01-26">יום שני, 2026-01-26</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">26-01-2026 19:02</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">ДЕНЬ РОЖДЕНИЯ Саша Спинко  26 января</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-02-01">יום ראשון, 2026-02-01</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">01-02-2026 10:00</td><td class="cat">ПРАЗДНИК</td><td class="content">ט״ו בשבט</td></tr>
+<tr><td class="when">01-02-2026 17:23</td><td class="cat">ЗДОРОВЬЕ</td><td class="content">שלמה לוי  02-02-26  10:30</td></tr>
+<tr><td class="when">01-02-2026 19:23</td><td class="cat">ФИНАНСЫ</td><td class="content">400/400</td></tr>
+<tr><td class="when">01-02-2026 20:24</td><td class="cat">ЗДОРОВЬЕ</td><td class="content">ביקור ללא כרטיס</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-02-02">יום שני, 2026-02-02</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">02-02-2026 10:20</td><td class="cat">ЗДОРОВЬЕ</td><td class="content">שלמה לוי  02-02-26  10:30</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-02-05">יום חמישי, 2026-02-05</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">05-02-2026 17:00</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Тали день рождения 05  февраля</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-02-07">שבת, 2026-02-07</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">07-02-2026 17:50</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Яфа день рождения 7 февраля</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-02-13">יום שישי, 2026-02-13</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">13-02-2026 16:05</td><td class="cat">ФИНАНСЫ</td><td class="content">פיקדון שלושה חדשים 13/02/2026               https://links.private.discountbank.co.il/UR6w/newDeposit             2go</td></tr>
+<tr><td class="when">13-02-2026 18:00</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Рома - день рождения 13 февраля</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-02-15">יום ראשון, 2026-02-15</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">15-02-2026 18:08</td><td class="cat">ЗДОРОВЬЕ</td><td class="content">15-02-19 ходьба</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-02-17">יום שלישי, 2026-02-17</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">17-02-2026 10:00</td><td class="cat">ראש חודש</td><td class="content">ראש חודש אדר</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-02-19">יום חמישי, 2026-02-19</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">19-02-2026 17:05</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Саид день рождения 19 февраля</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-02-20">יום שישי, 2026-02-20</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">20-02-2026 11:38</td><td class="cat">САЛЬ ШИКУМ</td><td class="content">סל שיקום דיור מוגן סיום האישור בתאריך 01-04-25</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-02-28">שבת, 2026-02-28</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">28-02-2026 07:42</td><td class="cat">ФИНАНСЫ</td><td class="content">bh פקם</td></tr>
+<tr><td class="when">28-02-2026 11:40</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">маайян день рождения 28 февраля</td></tr>
+<tr><td class="when">28-02-2026 16:22</td><td class="cat">ФИНАНСЫ</td><td class="content">15-02-26 מענק עבודה	369</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-03-01">יום ראשון, 2026-03-01</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">01-03-2026 16:30</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Ира день рождения 1 марта</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-03-02">יום שני, 2026-03-02</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">02-03-2026 10:00</td><td class="cat">ПРАЗДНИК</td><td class="content">פורים</td></tr>
+<tr><td class="when">02-03-2026 17:32</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Сакен  день рождения 2 марта</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-03-07">שבת, 2026-03-07</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">07-03-2026 17:57</td><td class="cat">ФИНАНСЫ</td><td class="content">לחדש חוזה לדירה</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-03-10">יום שלישי, 2026-03-10</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">10-03-2026 17:23</td><td class="cat">ФИНАНСЫ</td><td class="content">חוזה שכירות</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-03-18">יום רביעי, 2026-03-18</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">18-03-2026 10:00</td><td class="cat">ראש חודש</td><td class="content">ראש חודש ניסן</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-03-19">יום חמישי, 2026-03-19</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">19-03-2026 17:09</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">ДЕНЬ РОЖДЕНИЯ Бат Хен 19 марта</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-03-20">יום שישי, 2026-03-20</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">20-03-2026 18:37</td><td class="cat">ФИНАНСЫ</td><td class="content">לחדש חוזה שכירות</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-03-22">יום ראשון, 2026-03-22</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">22-03-2026 12:05</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">ДЕНЬ РОЖДЕНИЯ  22 марта день рождения Белла дочь Исаака</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-03-24">יום שלישי, 2026-03-24</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">24-03-2026 19:32</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">24 марта  Юра  ДЕНЬ РОЖДЕНИЯ</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-03-26">יום חמישי, 2026-03-26</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">26-03-2026 17:38</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">26 марта день рождения Алины</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-04-01">יום רביעי, 2026-04-01</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">01-04-2026 10:00</td><td class="cat">ПРАЗДНИК</td><td class="content">פסח</td></tr>
+<tr><td class="when">01-04-2026 15:45</td><td class="cat">ЗДОРОВЬЕ</td><td class="content">להזמין תור לאורולוג   ד&quot;ר בנימין שלווה  לסוף החודש</td></tr>
+<tr><td class="when">01-04-2026 17:20</td><td class="cat">ЗДОРОВЬЕ</td><td class="content">לבקש הפנייה לבדיקות דם סוכר ו PSA</td></tr>
+<tr><td class="when">01-04-2026 19:16</td><td class="cat">ОБЩЕЕ</td><td class="content">1 апреля годовщина т. Сони</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-04-06">יום שני, 2026-04-06</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">06-04-2026 18:27</td><td class="cat">ОБЩЕЕ</td><td class="content">замочить овсянку</td></tr>
+<tr><td class="when">06-04-2026 18:32</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Наргиз  день рождения 6 апреля</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-04-07">יום שלישי, 2026-04-07</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">07-04-2026 10:00</td><td class="cat">ПРАЗДНИК</td><td class="content">שביעי של פסח</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-04-09">יום חמישי, 2026-04-09</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">09-04-2026 12:24</td><td class="cat">ФИНАНСЫ</td><td class="content">https://www.migdal.co.il/mymigdal/process/login</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-04-10">יום שישי, 2026-04-10</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">10-04-2026 12:24</td><td class="cat">ЗДОРОВЬЕ</td><td class="content">לבקש הפנייה לבדיקות דם</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-04-11">שבת, 2026-04-11</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">11-04-2026 16:00</td><td class="cat">ФИНАНСЫ</td><td class="content">עמידר  סעדיה גאון 22  קומה 10  &quot;מגער&quot;  חוזה, צילום תעודת זהות, אישור מביטוח לאומי ,30 שקל    fax:03-624-08-58    mgar23@mgar.co.il  עד ל-2027 לשלוח ל</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-04-13">יום שני, 2026-04-13</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">13-04-2026 21:50</td><td class="cat">ОБЩЕЕ</td><td class="content">יום הזכרון לשואה ולגבורה</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-04-14">יום שלישי, 2026-04-14</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">14-04-2026 19:00</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Вика день рождения 14 апреля</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-04-17">יום שישי, 2026-04-17</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">17-04-2026 10:00</td><td class="cat">ראש חודש</td><td class="content">ראש חודש אייר</td></tr>
+<tr><td class="when">17-04-2026 19:01</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Любомир день рождения 17  апреля</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-04-20">יום שני, 2026-04-20</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">20-04-2026 18:30</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Марa день рождения 20 апреля</td></tr>
+<tr><td class="when">20-04-2026 21:51</td><td class="cat">ОБЩЕЕ</td><td class="content">יום הזכרון</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-04-22">יום רביעי, 2026-04-22</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">22-04-2026 18:55</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">т. Нина день рождения 22 апреля</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-04-30">יום חמישי, 2026-04-30</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">30-04-2026 10:00</td><td class="cat">ПРАЗДНИК</td><td class="content">פסח שני</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-05-04">יום שני, 2026-05-04</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">04-05-2026 10:00</td><td class="cat">ПРАЗДНИК</td><td class="content">ל״ג בעומר</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-05-16">שבת, 2026-05-16</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">16-05-2026 10:00</td><td class="cat">ראש חודש</td><td class="content">ראש חודש סיון</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-05-17">יום ראשון, 2026-05-17</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">17-05-2026 13:41</td><td class="cat">поминки</td><td class="content">дядя Натан   ב_ בסיוון</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-05-18">יום שני, 2026-05-18</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">18-05-2026 18:20</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">18 мая день рождения мамы</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-05-20">יום רביעי, 2026-05-20</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">20-05-2026 11:05</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Авишаг день рождения  20 мая</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-05-21">יום חמישי, 2026-05-21</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">21-05-2026 10:00</td><td class="cat">ПРАЗДНИК</td><td class="content">שבועות</td></tr>
+<tr><td class="when">21-05-2026 18:30</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Эдик  день рождения 21 мая</td></tr>
+<tr><td class="when">21-05-2026 18:35</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Давидик день рождения 21 мая</td></tr>
+<tr><td class="when">21-05-2026 19:20</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Алик день рождения 21 мая</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-05-24">יום ראשון, 2026-05-24</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">24-05-2026 18:05</td><td class="cat">ЗДОРОВЬЕ</td><td class="content">תור לרופאת סוכרת 25-05-26  09:00</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-05-25">יום שני, 2026-05-25</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">25-05-2026 07:00</td><td class="cat">ЗДОРОВЬЕ</td><td class="content">תור לרופאת סוכרת 25-05-26  09:00</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-05-28">יום חמישי, 2026-05-28</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">28-05-2026 19:04</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Мишель день рождения 28 мая  2016</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-05-29">יום שישי, 2026-05-29</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">29-05-2026 16:07</td><td class="cat">поминки</td><td class="content">мамин шабат</td></tr>
+<tr><td class="when">29-05-2026 21:55</td><td class="cat">МОЛИТВА</td><td class="content">мамин шабат</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-05-30">שבת, 2026-05-30</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">30-05-2026 07:11</td><td class="cat">поминки</td><td class="content">ט&quot;ו סיון</td></tr>
+<tr><td class="when">30-05-2026 21:55</td><td class="cat">МОЛИТВА</td><td class="content">ט&quot;ו סיון</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-06-11">יום חמישי, 2026-06-11</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">11-06-2026 16:00</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Нили день рождения 11 июня</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-06-15">יום שני, 2026-06-15</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">15-06-2026 10:00</td><td class="cat">ראש חודש</td><td class="content">ראש חודש תמוז</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-06-18">יום חמישי, 2026-06-18</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">18-06-2026 17:24</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Лора  18 июня день рождения</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-06-21">יום ראשון, 2026-06-21</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">21-06-2026 17:58</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Юля день рождения 21-06</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-07-01">יום רביעי, 2026-07-01</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">01-07-2026 10:00</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Аня  день рождения  1 июля</td></tr>
+<tr><td class="when">01-07-2026 21:57</td><td class="cat">МОЛИТВА</td><td class="content">צום שבעה עשר בתמוז</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-07-05">יום ראשון, 2026-07-05</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">05-07-2026 19:01</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">יום הולדת שלי  כ&quot;א תשכ&quot;ב תמוז</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-07-06">יום שני, 2026-07-06</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">06-07-2026 17:30</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Роман (рамле) день рождения 6 июля</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-07-08">יום רביעי, 2026-07-08</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">08-07-2026 09:30</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">д. Моник день рождения 8 июля</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-07-10">יום שישי, 2026-07-10</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">10-07-2026 19:00</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">т. Мира день рождения 10 июля</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-07-12">יום ראשון, 2026-07-12</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">12-07-2026 12:01</td><td class="cat">ЗДОРОВЬЕ</td><td class="content">בדיקת דם עבור רופאת סוכרת  15/02/2026 ועד 14/08/2026</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-07-14">יום שלישי, 2026-07-14</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">14-07-2026 10:00</td><td class="cat">ראש חודש</td><td class="content">ראש חודש אב</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-07-15">יום רביעי, 2026-07-15</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">15-07-2026 17:22</td><td class="cat">ФИНАНСЫ</td><td class="content">norton renew!!!</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-07-22">יום רביעי, 2026-07-22</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">22-07-2026 21:59</td><td class="cat">МОЛИТВА</td><td class="content">צום תשעה באב</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-07-24">יום שישי, 2026-07-24</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">24-07-2026 10:00</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Ариэль день рождения 24 июля</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-07-28">יום שלישי, 2026-07-28</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">28-07-2026 10:00</td><td class="cat">ПРАЗДНИК</td><td class="content">ט״ו באב</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-08-13">יום חמישי, 2026-08-13</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">13-08-2026 10:00</td><td class="cat">ראש חודש</td><td class="content">ראש חודש אלול</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-08-18">יום שלישי, 2026-08-18</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">18-08-2026 09:31</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">18 августа тётя Алла  ДЕНЬ РОЖДЕНИЯ</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-08-20">יום חמישי, 2026-08-20</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">20-08-2026 09:51</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">д.Боря день рождения 20 августа</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-08-21">יום שישי, 2026-08-21</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">21-08-2026 13:03</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Славик день рождения 21 августа</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-08-27">יום חמישי, 2026-08-27</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">27-08-2026 11:28</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Эдик Якубов день рождения 27 августа</td></tr>
+<tr><td class="when">27-08-2026 18:08</td><td class="cat">ЗДОРОВЬЕ</td><td class="content">27 августа 2019 бросил курить</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-08-28">יום שישי, 2026-08-28</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">28-08-2026 11:00</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">ДЕНЬ РОЖДЕНИЯ Такен 28-08</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-08-30">יום ראשון, 2026-08-30</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">30-08-2026 11:02</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Исак день рождения 30 августа</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-09-06">יום ראשון, 2026-09-06</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">06-09-2026 11:02</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Алишер день рождения 6 сентября</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-09-11">יום שישי, 2026-09-11</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">11-09-2026 10:00</td><td class="cat">ראש חודש</td><td class="content">ראש חודש תשרי</td></tr>
+<tr><td class="when">11-09-2026 10:33</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">Коля день рождения  11 сентября</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-09-20">יום ראשון, 2026-09-20</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">20-09-2026 10:00</td><td class="cat">ПРАЗДНИК</td><td class="content">יום כיפור</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-09-25">יום שישי, 2026-09-25</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">25-09-2026 10:00</td><td class="cat">ПРАЗДНИК</td><td class="content">סוכות</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-10-02">יום שישי, 2026-10-02</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">02-10-2026 10:00</td><td class="cat">ПРАЗДНИК</td><td class="content">שמיני עצרת / שמחת תורה</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-10-09">יום שישי, 2026-10-09</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">09-10-2026 11:58</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">9 октября день рождения Даниэль сын Яффы</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-10-11">יום ראשון, 2026-10-11</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">11-10-2026 10:00</td><td class="cat">ראש חודש</td><td class="content">ראש חודש חשון</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-10-21">יום רביעי, 2026-10-21</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">21-10-2026 10:30</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">ДЕНЬ РОЖДЕНИЯ 21-10-23  Каю 2 годика</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-10-31">שבת, 2026-10-31</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">31-10-2026 18:30</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">31/10 Bella t.Nina</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-11-20">יום שישי, 2026-11-20</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">20-11-2026 20:11</td><td class="cat">ДЕНЬ РОЖДЕНИЯ</td><td class="content">20 ноября День рождения тёти Шуры</td></tr>
+</tbody>
+</table>
+<h2 id="d-2026-12-07">יום שני, 2026-12-07</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">07-12-2026 10:05</td><td class="cat">ОБЩЕЕ</td><td class="content">Бэлла Борохова  годовщина по светскому календарю</td></tr>
+</tbody>
+</table>
+<h2 id="d-2027-03-25">יום חמישי, 2027-03-25</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">25-03-2027 09:57</td><td class="cat">ФИНАНСЫ</td><td class="content">עמידר  סעדיה גאון 22  קומה 10  &quot;מגער&quot;  חוזה, צילום תעודת זהות, אישור מביטוח לאומי ,30 שקל    fax:03-624-08-58    mgar23@mgar.co.il לחדש את זכאות</td></tr>
+</tbody>
+</table>
+<h2 id="d-2027-12-13">יום שני, 2027-12-13</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">13-12-2027 16:29</td><td class="cat">САЛЬ ШИКУМ</td><td class="content">קרן שיכום</td></tr>
+</tbody>
+</table>
+<h2 id="d-2028-03-17">יום שישי, 2028-03-17</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">17-03-2028 18:45</td><td class="cat">ФИНАНСЫ</td><td class="content">עמידר  סעדיה גאון 22  קומה 10  &quot;מגער&quot;  חוזה, צילום תעודת זהות, אישור מביטוח לאומי ,30 שקל    fax:03-624-08-58    mgar23@mgar.co.il  עד ל-2027 לשלוח ל</td></tr>
+</tbody>
+</table>
+<h2 id="d-2030-08-31">שבת, 2030-08-31</h2>
+<table>
+<colgroup><col class="c-when"><col class="c-cat"><col class="c-content"></colgroup>
+<thead><tr><th class="when">when_str</th><th class="cat">category</th><th class="content">content</th></tr></thead>
+<tbody>
+<tr><td class="when">31-08-2030 16:18</td><td class="cat">МОЛИТВА</td><td class="content">Проверьте тфилин</td></tr>
+</tbody>
+</table>
+</body>
+</html>
